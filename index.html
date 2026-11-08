@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiki &amp; Mahi: Two Birthdays</title>
+<meta name="description" content="A little birthday movie for Kiki and Mahi, with all love from Zaheen Chachu.">
+<meta property="og:title" content="Kiki &amp; Mahi: Two Birthdays">
+<meta property="og:description" content="A little birthday movie, with all love from Zaheen Chachu.">
+<meta property="og:image" content="poster.jpg">
+<meta name="theme-color" content="#1C2541">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<style>
+  :root { color-scheme: dark; --night:#1C2541; --gold:#F2A541; --cream:#FFF4E6; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--night); color: var(--cream);
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .stage { position: relative; width: 100%; max-width: 1280px; aspect-ratio: 16 / 9; max-height: 100vh; }
+  video { width: 100%; height: 100%; display: block; background: #000; border-radius: 14px; }
+  .play {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    gap: 10px; padding-bottom: 6%; border: 0; cursor: pointer; border-radius: 14px;
+    background: linear-gradient(to top, rgba(0,0,0,.45), transparent 45%); color: var(--cream); font: inherit;
+  }
+  .play span.btn {
+    display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px;
+    background: var(--gold); color: var(--night); font-size: clamp(18px, 3vw, 26px); font-weight: bold;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .play span.btn::before { content: ""; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent var(--night); }
+  .play small { font-size: clamp(13px, 2vw, 16px); opacity: .85; }
+  .play:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  .play[hidden] { display: none; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="movie" src="movie.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
+    <button class="play" id="play" aria-label="Play the movie">
+      <span class="btn">Play the movie</span>
+      <small>Turn your sound on</small>
+    </button>
+  </div>
+<script>
+  const video = document.getElementById('movie');
+  const play = document.getElementById('play');
+  play.addEventListener('click', () => {
+    play.hidden = true;
+    video.controls = true;
+    video.play().catch(() => { play.hidden = false; });
+  });
+  video.addEventListener('ended', () => { video.controls = false; play.hidden = false; play.querySelector('.btn').textContent = 'Watch again'; });
+</script>
+</body>
+</html>
